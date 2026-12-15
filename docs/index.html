@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Offline POS app for mela, bazaar and craft-fair stalls · Open MSME</title>
+<meta name="description" content="Free offline point-of-sale app for craft-fair, mela, bazaar and OTOP stallholders in India and the Philippines. Cash, UPI and GCash, GST/HSN or BIR receipts, stock sold per stall, and a day-close tally that reconciles. Works with no signal; everything stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Offline POS app for mela, bazaar and craft-fair stalls">
+<meta property="og:description" content="A till that works with no signal. Tap the goods, take cash, UPI or GCash, print a receipt, and count the cash box against the register at the end of the day.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">offline mela POS</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Craft &amp; handloom · India + Philippines</div>
+      <h1>Offline POS app for mela, bazaar and craft-fair stalls</h1>
+      <p class="lede">A stall at Dilli Haat or an OTOP fair takes a big share of the year&rsquo;s sales in four days, on a field with one bar of signal. This is a till for exactly that: tap the goods, take cash, UPI or GCash, hand over a receipt, and at the end of the day count the cash box against what the register says. Nothing waits on a connection, because nothing ever leaves the phone.</p>
+      <div class="who">
+        <span class="pill">Stallholders at craft fairs, melas, bazaars and OTOP events</span>
+        <span class="pill reg">Works with no signal</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It is a point of sale, small enough to set up in the ten minutes before the gates open and complete enough to be the only record of the fair.</p>
+        <p><strong>Selling.</strong> You write down what you brought &mdash; a name, a price, how many were loaded &mdash; and the till becomes a grid of those things. One tap puts one on the counter; the total is always on screen. Payment is cash, UPI, GCash, or a card or transfer, and a single bill can be split across two of them. For cash, type what the customer handed over and the app works out the change.</p>
+        <p><strong>The receipt.</strong> Every sale gets a number from one unbroken series and a plain-text receipt you can copy, share or send to a Bluetooth roll printer. It carries the stall&rsquo;s name, address and registration number, each line with its HSN/SAC or product code, and the tax split the way the regime expects it: CGST + SGST for a sale inside your own state, IGST when the buyer is from another, or one VAT figure on a Philippine receipt. A stall that is not registered charges no tax and the receipt shows none.</p>
+        <p><strong>Corrections, not edits.</strong> A receipt is never changed and never deleted. Rang something up twice? Cancel it &mdash; the receipt stays in the register with a numbered cancellation against it and stops counting. Customer brings a chipped pot back? Refund that one line &mdash; priced from the original receipt, so they get back exactly what they paid even if the price has since changed. The journal stays as auditable as a carbon book.</p>
+        <p><strong>Stock per stall.</strong> Brought, sold, left, for every line &mdash; worked out from the receipts, so the count can always be traced to them. Sell more than you wrote down and it says <em>oversold</em> rather than quietly showing zero.</p>
+        <p><strong>The day close.</strong> This is the part that makes a POS worth carrying. At the end of the day the app says what should be in the cash box &mdash; the change float plus the cash taken, less any cash refunded &mdash; and what each payment app should show. You count, you type, and it tells you to the paise whether you are over, short, or exact. A method you leave blank is recorded as <em>not counted</em>, which is not the same as counting zero. Once a day is closed nothing in it can change.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Artisans and small producers who sell at exhibitions, melas, bazaars, haats and OTOP events in India and the Philippines &mdash; and who today sell out of a bag and a notebook, because no cloud POS works on a field with no signal and no stall wants a subscription for four days of trading a year.</p>
+        <p>It is built for that stall: one hand, a cheap phone or tablet propped on a box, bright sun, a queue of three. Large tap targets, large numbers, no sign-up, no tutorial, and it works with the aeroplane mode on.</p>
+
+        <h2>The money arithmetic</h2>
+        <p>A till is a money record, so the arithmetic is the product. Three rules, each tested:</p>
+        <ul>
+          <li><strong>Integers only.</strong> Every amount is a whole number of paise or centavos in an <code>int</code>. Nothing in the app is ever a floating-point number, so a day of sales added up cannot drift. Tax rates are whole <em>basis points</em> for the same reason: 12% is <code>1200</code>, 12.5% is <code>1250</code>.</li>
+          <li><strong>One rounding rule.</strong> Every percentage goes through one function that rounds half away from zero, in integers. There is nowhere else a fraction of a paise can be lost.</li>
+          <li><strong>Printed figures add up.</strong> Tax is computed once per line, on the line&rsquo;s whole amount, and a total is the sum of the lines printed above it &mdash; never a fresh percentage of the subtotal. On a tax-inclusive receipt the taxable value is derived and the tax is the remainder, so net + tax equals the price on the tag exactly; CGST and SGST are a half and the remainder, so they always add back to the tax even when it is an odd number of paise.</li>
+        </ul>
+
+        <h2>A worked example</h2>
+        <p>A stall registered under GST, pricing tax-inclusive, with a &#8377;500 change float in the box.</p>
+        <table class="breakdown">
+          <thead><tr><th>Step</th><th>What the register does</th></tr></thead>
+          <tbody>
+            <tr><td>Open Day 1, float &#8377;500</td><td>Nothing can be sold until a day is open, so every receipt belongs to a till that gets counted.</td></tr>
+            <tr><td>Sell 2 &times; blue pottery vase at &#8377;450, HSN 6912, 12%</td><td>Receipt <code>S1-0001</code>, total <strong>&#8377;900.00</strong>. Taxable &#8377;803.57, GST &#8377;96.43 &mdash; CGST &#8377;48.21 + SGST &#8377;48.22. The halves add back to the tax; the odd paise is not lost.</td></tr>
+            <tr><td>Customer pays &#8377;1,000 in cash</td><td>Change &#8377;100. The receipt records the &#8377;900 bill, not the note handed over.</td></tr>
+            <tr><td>Sell 2 &times; kalamkari scarf at &#8377;120, 5%, paid by UPI</td><td>Receipt <code>S1-0002</code>, &#8377;240.00. The UPI reference digits can be typed in so the day&rsquo;s digital total can be matched against the app.</td></tr>
+            <tr><td>One vase comes back, chipped</td><td>Credit note <code>S1-0003</code> for <strong>&#8377;450.00</strong> &mdash; priced from receipt <code>S1-0001</code>, not from today&rsquo;s price list. The vase goes back into stock; one vase is still refundable, a second attempt at the same one is refused.</td></tr>
+            <tr><td>Close the day</td><td>Cash expected = &#8377;500 float + &#8377;900 taken &minus; &#8377;450 refunded = <strong>&#8377;950</strong>. UPI expected &#8377;240. Count &#8377;900 in the box and the app says <strong>short &#8377;50</strong>, against each method separately, and asks you to write down why.</td></tr>
+          </tbody>
+        </table>
+        <p>Tap the figures in a GST return later and they come from the same journal: a CSV with one row per receipt line, a second grouped by rate, a third with brought/sold/left per product.</p>
+
+        <h2>The named rules it implements</h2>
+        <table class="breakdown">
+          <thead><tr><th>Rule</th><th>What the app actually does</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>GST (India)</strong> &mdash; tax invoice fields and the CGST/SGST vs IGST split</td>
+              <td>Prints the supplier&rsquo;s name, address and GSTIN, an invoice number from one unbroken series, the date, each line&rsquo;s HSN/SAC code, the taxable value and the tax by rate slab, and the buyer&rsquo;s name and GSTIN when they ask for them. Splits tax into CGST + SGST for an intra-state supply and charges IGST when the place of supply is another state, on a per-sale switch. <strong>Rates are entered by you</strong>, per product.</td>
+            </tr>
+            <tr>
+              <td><strong>HSN / SAC codes</strong></td>
+              <td>A free-text field on each catalogue line, copied to the receipt and the export verbatim. The app never guesses a code.</td>
+            </tr>
+            <tr>
+              <td><strong>BIR official receipt (Philippines)</strong></td>
+              <td>Prints the business name, address and TIN, a serial number from the same unbroken series, the date and time, the lines, the VAT, the buyer&rsquo;s name and TIN when given, and whatever footer wording you enter. <strong>It is not an accredited CAS/POS</strong> &mdash; see the limits below.</td>
+            </tr>
+            <tr>
+              <td><strong>UPI / GCash reconciliation</strong></td>
+              <td>Each tender is recorded against its method, with an optional reference, and the day close compares the register&rsquo;s figure for each method with what you counted in that app &mdash; separately, so an over on one and a short on another do not cancel out unnoticed.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Nothing else is claimed. No section number, form number, rate, threshold or deadline is hard-coded anywhere in this app: every rate is a field you fill in, labelled <em>check current rules</em>, because rates and slabs change and a tool that guesses them is worse than one that asks.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or tablet, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/offline-mela-bazaar-pos.git
+cd offline-mela-bazaar-pos
+
+flutter pub get
+flutter run                 # on a connected phone, tablet or emulator
+
+flutter test                # the money, tax, journal and tally rules
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+        <p>The released app declares <strong>no permissions at all</strong> &mdash; not even <code>INTERNET</code>. Flutter&rsquo;s debug and profile manifests keep an <code>INTERNET</code> permission so that <code>flutter run</code> can hot-reload over the network; it is not in the release build.</p>
+
+        <h2>What it stores, and what &ldquo;sync&rdquo; means here</h2>
+        <p>One JSON document on the phone, holding the stall&rsquo;s settings, its catalogue, its trading days and every numbered entry in the journal. That is all there is.</p>
+        <p>There is <strong>no account, no server, no sync and no analytics</strong>. The app makes no network calls of any kind, loads no fonts or scripts from anywhere, and a test in the repository fails the build if any of that ever changes. &ldquo;Syncing sales and tax data once back online&rdquo; means, honestly, <strong>files you carry</strong>: when you have a signal again, export the three CSVs and the summary and send them to yourself, your accountant or your filing software. The whole stored document can be copied out as JSON too.</p>
+        <p>Because the register is only on the phone, export it at the end of every day, not at the end of the fair.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>A till that needs no signal</h3>
+          <p>Offline from top to bottom. No account to create, nothing to load, nothing to wait for, and nothing that stops working when the field has no bars.</p>
+        </div>
+        <div class="feat">
+          <h3>Cash, UPI, GCash, card</h3>
+          <p>One bill can be split across two of them. Cash change is worked out from the note handed over, and the receipt still records the bill.</p>
+        </div>
+        <div class="feat">
+          <h3>GST or BIR receipts</h3>
+          <p>HSN/SAC per line, CGST + SGST or IGST, or one VAT figure. Tax-inclusive or tax-exclusive pricing. No tax at all for an unregistered stall.</p>
+        </div>
+        <div class="feat">
+          <h3>Append-only journal</h3>
+          <p>Receipts are never edited. A mistake becomes a numbered cancellation; a return becomes a numbered credit note priced from the original receipt.</p>
+        </div>
+        <div class="feat">
+          <h3>Stock sold per stall</h3>
+          <p>Brought, sold, left, per line, derived from the receipts and net of refunds. An oversold line is shown, not hidden.</p>
+        </div>
+        <div class="feat">
+          <h3>A day close that reconciles</h3>
+          <p>Expected against counted, per payment method, to the paise. Not counted is recorded as not counted. A closed day can never change.</p>
+        </div>
+        <div class="feat">
+          <h3>Integer money</h3>
+          <p>Paise and centavos in integers, rates in basis points, one documented rounding rule. The printed figures always add up to the total.</p>
+        </div>
+        <div class="feat">
+          <h3>Exports you control</h3>
+          <p>Sales line by line, tax by rate, stock and takings &mdash; as CSV &mdash; plus the whole register as JSON. Your backup, in your hands.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>. The register lives on one phone, so it cannot be opened on a second phone, two people cannot sell from it at once, and there is <strong>no automatic backup</strong> &mdash; if the phone is lost, wiped or reset, the fair&rsquo;s record goes with it. The exports are the only backup and you have to remember to take them.</p>
+        <p>It is <strong>not an accredited fiscal device</strong>. In the Philippines, a BIR <em>Permit to Use</em> / accreditation for a computerised accounting system or POS, and the receipt wording and serial ranges that come with it, are things you apply for and enter yourself &mdash; this app prints the footer text you type and generates no permit, accreditation or ATP number. In India it is not GST return-filing software and files nothing with anyone. <strong>Check current rules</strong> for what your registration requires.</p>
+        <p>It <strong>knows no tax rates</strong>, deliberately. Every rate is a field on the product. The app does the arithmetic and labels it; deciding that a product is 5% or 12% or exempt, or that your turnover means you charge nothing at all, is yours.</p>
+        <p>There is <strong>no printer driver</strong>. The receipt is plain text at 32 or 42 characters, which is what cheap thermal rolls take; getting it onto paper means copying or sharing it into your printer&rsquo;s own app. There is no barcode scanning, no customer database, no discounts, no loyalty and no fractional quantities &mdash; a stall sells whole pieces and packets, so a quantity is a whole number.</p>
+        <p>Stock is counted down from a <strong>&ldquo;brought&rdquo; figure you type</strong>, and restocking mid-fair means editing that figure. The catalogue is settings, not a sales journal; the receipts are the record, and they are the only thing the app treats as unchangeable.</p>
+        <p>It records what <em>you</em> ring up. A sale taken in cash and never entered is invisible to the day close, which is exactly why the close compares the box with the register instead of trusting either on its own.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

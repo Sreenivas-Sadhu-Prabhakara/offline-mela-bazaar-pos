@@ -1,0 +1,24 @@
+name: mela_pos
+description: "Offline point of sale for craft-fair, mela and bazaar stalls. Cash, UPI and GCash, GST/BIR receipts, stock sold per stall, and a day-close tally. No network, no account."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  shared_preferences: ^2.5.6 # the only place the register is kept
+  share_plus: ^13.3.1 # hands the export file to the phone's own share sheet
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
