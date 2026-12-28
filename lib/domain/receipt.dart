@@ -16,7 +16,7 @@
 ///   * whatever footer the stall has entered.
 ///
 /// What is **not** on it: nothing is invented. No permit number, no
-/// accreditation number, no "this serves as your official receipt" wording
+/// accreditation number, no ATP or "valid for input tax" wording
 /// unless the stallholder typed it into the footer themselves, because those
 /// requirements differ by registration and change over time.
 ///

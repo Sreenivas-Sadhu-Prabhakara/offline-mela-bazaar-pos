@@ -114,7 +114,12 @@ class SettingsView extends StatelessWidget {
         ),
         ListTile(
           title: const Text('Default rate for a new catalogue line'),
-          subtitle: Text(formatRateBps(register.defaultTaxRateBps)),
+          subtitle: Text(
+            <String>[
+              formatRateBps(register.defaultTaxRateBps),
+              ?staleGstRateNote(register.regime, register.defaultTaxRateBps),
+            ].join(' · '),
+          ),
           enabled: register.regime != TaxRegime.none,
           onTap: () async {
             final value = await askText(

@@ -11,6 +11,7 @@ const Product _vase = Product(
   id: 'p-vase',
   name: 'Blue pottery vase',
   unitPrice: 45000,
+  // arithmetic fixture only: a real HSN 6912 sale has been 5% since 22 September 2025
   taxRateBps: 1200,
   hsn: '6912',
   openingStock: 6,
@@ -109,12 +110,13 @@ void main() {
   });
 
   group('a Philippine receipt', () {
-    test('is headed as an official receipt and shows one VAT figure', () {
+    test('is headed as an invoice (RA 11976) and shows one VAT figure', () {
       final sold = _sell(
         _stall(regime: TaxRegime.vatPhilippines, taxId: '123-456-789-000'),
       );
       final text = formatReceipt(sold.register, sold.entry);
-      expect(text, contains('Official receipt'));
+      expect(text, contains('Invoice'));
+      expect(text, isNot(contains('Official receipt')));
       expect(text, contains('TIN 123-456-789-000'));
       expect(text, contains('VAT'));
       expect(text, isNot(contains('CGST')));

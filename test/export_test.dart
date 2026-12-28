@@ -11,6 +11,7 @@ const Product _vase = Product(
   id: 'p-vase',
   name: 'Blue pottery vase, "small"',
   unitPrice: 45000,
+  // arithmetic fixture only: a real HSN 6912 sale has been 5% since 22 September 2025
   taxRateBps: 1200,
   hsn: '6912',
   openingStock: 6,

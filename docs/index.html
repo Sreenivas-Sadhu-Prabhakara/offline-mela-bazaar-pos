@@ -61,7 +61,7 @@
         <h2>The money arithmetic</h2>
         <p>A till is a money record, so the arithmetic is the product. Three rules, each tested:</p>
         <ul>
-          <li><strong>Integers only.</strong> Every amount is a whole number of paise or centavos in an <code>int</code>. Nothing in the app is ever a floating-point number, so a day of sales added up cannot drift. Tax rates are whole <em>basis points</em> for the same reason: 12% is <code>1200</code>, 12.5% is <code>1250</code>.</li>
+          <li><strong>Integers only.</strong> Every amount is a whole number of paise or centavos in an <code>int</code>. Nothing in the app is ever a floating-point number, so a day of sales added up cannot drift. Tax rates are whole <em>basis points</em> for the same reason: 18% is <code>1800</code>, 2.5% is <code>250</code>.</li>
           <li><strong>One rounding rule.</strong> Every percentage goes through one function that rounds half away from zero, in integers. There is nowhere else a fraction of a paise can be lost.</li>
           <li><strong>Printed figures add up.</strong> Tax is computed once per line, on the line&rsquo;s whole amount, and a total is the sum of the lines printed above it &mdash; never a fresh percentage of the subtotal. On a tax-inclusive receipt the taxable value is derived and the tax is the remainder, so net + tax equals the price on the tag exactly; CGST and SGST are a half and the remainder, so they always add back to the tax even when it is an odd number of paise.</li>
         </ul>
@@ -72,7 +72,7 @@
           <thead><tr><th>Step</th><th>What the register does</th></tr></thead>
           <tbody>
             <tr><td>Open Day 1, float &#8377;500</td><td>Nothing can be sold until a day is open, so every receipt belongs to a till that gets counted.</td></tr>
-            <tr><td>Sell 2 &times; blue pottery vase at &#8377;450, HSN 6912, 12%</td><td>Receipt <code>S1-0001</code>, total <strong>&#8377;900.00</strong>. Taxable &#8377;803.57, GST &#8377;96.43 &mdash; CGST &#8377;48.21 + SGST &#8377;48.22. The halves add back to the tax; the odd paise is not lost.</td></tr>
+            <tr><td>Sell 2 &times; blue pottery vase at &#8377;450, HSN 6912, 5%</td><td>Receipt <code>S1-0001</code>, total <strong>&#8377;900.00</strong>. Taxable &#8377;857.14, GST &#8377;42.86 &mdash; CGST &#8377;21.43 + SGST &#8377;21.43. The halves add back to the tax; on an odd number of paise the extra one goes to SGST, never lost. (Listed handicrafts such as HSN 6912 are 5% since 22 September 2025, Notification 13/2025-Central Tax (Rate); a sale before that date was 12%. The example is made up; check the rate for your own goods.)</td></tr>
             <tr><td>Customer pays &#8377;1,000 in cash</td><td>Change &#8377;100. The receipt records the &#8377;900 bill, not the note handed over.</td></tr>
             <tr><td>Sell 2 &times; kalamkari scarf at &#8377;120, 5%, paid by UPI</td><td>Receipt <code>S1-0002</code>, &#8377;240.00. The UPI reference digits can be typed in so the day&rsquo;s digital total can be matched against the app.</td></tr>
             <tr><td>One vase comes back, chipped</td><td>Credit note <code>S1-0003</code> for <strong>&#8377;450.00</strong> &mdash; priced from receipt <code>S1-0001</code>, not from today&rsquo;s price list. The vase goes back into stock; one vase is still refundable, a second attempt at the same one is refused.</td></tr>
@@ -94,8 +94,8 @@
               <td>A free-text field on each catalogue line, copied to the receipt and the export verbatim. The app never guesses a code.</td>
             </tr>
             <tr>
-              <td><strong>BIR official receipt (Philippines)</strong></td>
-              <td>Prints the business name, address and TIN, a serial number from the same unbroken series, the date and time, the lines, the VAT, the buyer&rsquo;s name and TIN when given, and whatever footer wording you enter. <strong>It is not an accredited CAS/POS</strong> &mdash; see the limits below.</td>
+              <td><strong>BIR invoice (Philippines)</strong></td>
+              <td>Under RA 11976 (Ease of Paying Taxes Act) and RR 7-2024, as amended by RR 11-2024, the <strong>invoice</strong> is the sales document for goods and services since 27 April 2024; an official receipt is only a supplementary proof of payment and does not support the buyer&rsquo;s input VAT. A VAT sale is therefore headed <strong>Invoice</strong>. It prints the business name, address and TIN, a serial number from the same unbroken series, the date and time, the lines, the VAT, the buyer&rsquo;s name and TIN when given, and whatever footer wording you enter. <strong>This print-out is not itself a BIR-registered invoice</strong>: that needs an Authority to Print or a registered CAS/POS, which this app is not &mdash; see the limits below.</td>
             </tr>
             <tr>
               <td><strong>UPI / GCash reconciliation</strong></td>
@@ -166,7 +166,7 @@ flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
       <div class="note">
         <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>. The register lives on one phone, so it cannot be opened on a second phone, two people cannot sell from it at once, and there is <strong>no automatic backup</strong> &mdash; if the phone is lost, wiped or reset, the fair&rsquo;s record goes with it. The exports are the only backup and you have to remember to take them.</p>
         <p>It is <strong>not an accredited fiscal device</strong>. In the Philippines, a BIR <em>Permit to Use</em> / accreditation for a computerised accounting system or POS, and the receipt wording and serial ranges that come with it, are things you apply for and enter yourself &mdash; this app prints the footer text you type and generates no permit, accreditation or ATP number. In India it is not GST return-filing software and files nothing with anyone. <strong>Check current rules</strong> for what your registration requires.</p>
-        <p>It <strong>knows no tax rates</strong>, deliberately. Every rate is a field on the product. The app does the arithmetic and labels it; deciding that a product is 5% or 12% or exempt, or that your turnover means you charge nothing at all, is yours.</p>
+        <p>It <strong>knows no tax rates</strong>, deliberately. Every rate is a field on the product. The app does the arithmetic and labels it; deciding that a product is 5% or 18% or exempt, or that your turnover means you charge nothing at all, is yours.</p>
         <p>There is <strong>no printer driver</strong>. The receipt is plain text at 32 or 42 characters, which is what cheap thermal rolls take; getting it onto paper means copying or sharing it into your printer&rsquo;s own app. There is no barcode scanning, no customer database, no discounts, no loyalty and no fractional quantities &mdash; a stall sells whole pieces and packets, so a quantity is a whole number.</p>
         <p>Stock is counted down from a <strong>&ldquo;brought&rdquo; figure you type</strong>, and restocking mid-fair means editing that figure. The catalogue is settings, not a sales journal; the receipts are the record, and they are the only thing the app treats as unchangeable.</p>
         <p>It records what <em>you</em> ring up. A sale taken in cash and never entered is invisible to the day close, which is exactly why the close compares the box with the register instead of trusting either on its own.</p>

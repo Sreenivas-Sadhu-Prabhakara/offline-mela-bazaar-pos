@@ -2,6 +2,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mela_pos/domain/tax.dart';
 
 void main() {
+  group('a saved rate from an ended GST slab', () {
+    test('12% and 28% under GST are flagged with the change date', () {
+      for (final bps in <int>[1200, 2800]) {
+        final note = staleGstRateNote(TaxRegime.gstIndia, bps);
+        expect(note, isNotNull);
+        expect(note, contains('22 September 2025'));
+        expect(note, contains('${bps ~/ 100}%'));
+      }
+    });
+    test('current slabs, other regimes and a zero default are not', () {
+      for (final bps in <int>[0, 300, 500, 1800, 4000]) {
+        expect(staleGstRateNote(TaxRegime.gstIndia, bps), isNull);
+      }
+      expect(staleGstRateNote(TaxRegime.vatPhilippines, 1200), isNull);
+      expect(staleGstRateNote(TaxRegime.none, 1200), isNull);
+    });
+    test('the arithmetic at 5%: Rs 900 inclusive is 857.14 + 42.86', () {
+      // the docs worked example, two vases at Rs 450, HSN 6912
+      final split = splitTax(
+        amount: 90000,
+        rateBps: 500,
+        mode: PriceMode.inclusive,
+        regime: TaxRegime.gstIndia,
+      );
+      expect(split.net, 85714);
+      expect(split.tax, 4286);
+      expect(split.cgst, 2143);
+      expect(split.sgst, 2143);
+    });
+  });
+
   group('no regime', () {
     test('charges nothing and shows nothing, whatever the rate says', () {
       final split = splitTax(

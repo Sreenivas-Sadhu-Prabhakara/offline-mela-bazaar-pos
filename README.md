@@ -55,7 +55,7 @@ queue of three. Large tap targets, large numbers, no tutorial, works in aeroplan
 | --- | --- |
 | **GST (India)** — tax-invoice fields, and the CGST/SGST vs IGST split | Prints the supplier's name, address and GSTIN, an invoice number from one unbroken series, the date, each line's HSN/SAC code, the taxable value and tax by rate slab, and the buyer's name and GSTIN when they ask for them. Splits tax into CGST + SGST for an intra-state supply, or charges IGST when the place of supply is another state (a per-sale switch). **Rates are entered by you**, per product. |
 | **HSN / SAC codes** | A free-text field on each catalogue line, copied to the receipt and the exports verbatim. The app never guesses a code. |
-| **BIR official receipt (Philippines)** | Prints the business name, address and TIN, a serial number from the same unbroken series, the date and time, the lines, the VAT, the buyer's name and TIN when given, and whatever footer wording you enter. **Not an accredited CAS/POS** — see *Scope and accuracy*. |
+| **BIR invoice (Philippines)** — RA 11976 and [RR 7-2024 as amended by RR 11-2024](https://www.grantthornton.com.ph/insights/articles-and-updates1/tax-notes/clarification-on-the-invoicing-requirements-per-rr-no-7-2024-as-amended-by-rr-no-11-2024/), from 27 April 2024 | The invoice is the sales document for goods and services; an official receipt is only a supplementary proof of payment and does not support the buyer's input VAT, so a VAT sale is headed **Invoice**. Prints the business name, address and TIN, a serial number from the same unbroken series, the date and time, the lines, the VAT, the buyer's name and TIN when given, and whatever footer wording you enter. **The print-out is not itself a BIR-registered invoice** (that needs an Authority to Print or a registered CAS/POS, which this app is not) — see *Scope and accuracy*. |
 | **UPI / GCash reconciliation** | Every tender is recorded against its method with an optional reference, and the day close compares the register's figure for each method against what you counted in that app — separately, so an over on one and a short on another cannot cancel out unnoticed. |
 
 No section number, form number, rate, threshold or deadline is hard-coded anywhere in this
@@ -70,7 +70,7 @@ tests in [`test/`](test):
 1. **Integers only.** Every amount is a whole number of paise or centavos in an `int`
    ([`lib/domain/money.dart`](lib/domain/money.dart)). Nothing in the app is ever a
    floating-point number, so a day of sales added up cannot drift. Tax rates are whole
-   **basis points** for the same reason: 12% is `1200`, 12.5% is `1250`.
+   **basis points** for the same reason: 18% is `1800`, 2.5% is `250`.
 2. **One rounding rule.** Every percentage goes through `mulDivRound`, which rounds half
    away from zero in integers. There is nowhere else a fraction of a paise can be lost.
 3. **Printed figures add up.** Tax is computed once per line, on the line's whole amount —
@@ -80,7 +80,7 @@ tests in [`test/`](test):
    CGST and SGST are a half and the remainder, so they always add back to the tax even
    when it is an odd number of paise.
 
-A worked example — two vases at ₹450 inclusive of 12% GST, a refund, and the close — is on
+A worked example — two vases at ₹450 inclusive of 5% GST, a refund, and the close — is on
 the [explainer page](docs/index.html), and the same figures are asserted in
 [`test/tally_test.dart`](test/tally_test.dart) so the page and the code cannot drift apart.
 
@@ -149,8 +149,14 @@ uses one `InheritedNotifier`.
   prints the footer text you type and generates no permit, accreditation or ATP number. In
   India it is not GST return-filing software and files nothing with anyone. **Check current
   rules** for what your registration requires.
-- **It knows no tax rates**, deliberately. Deciding that a product is 5%, 12% or exempt, or
-  that your turnover means you charge nothing at all, is yours.
+- **It knows no tax rates**, deliberately. Deciding that a product is 5%, 18% or exempt, or
+  that your turnover means you charge nothing at all, is yours. Since 22 September 2025
+  ([Notification 9/2025-Central Tax (Rate)](https://www.simpletaxindia.net/2026/12/next-gen-gst-20-december-2026-process.html))
+  the main GST slabs are 5% and 18%, and listed handicrafts such as HSN 6912 are 5%
+  ([Notification 13/2025](https://taxguru.in/goods-and-service-tax/govt-notifies-igst-rates-handicrafts-artware-jewellery-wef-22nd-sep-2025.html);
+  sources checked 22 December 2026; a sale before 22 September 2025 was taxed at the old rate). A
+  product or default still at 12% or 28% under GST is flagged in the catalogue and settings
+  for you to check; the app does not change it.
 - **No printer driver.** The receipt is plain text; getting it onto paper means copying or
   sharing it into your thermal printer's own app.
 - **No barcode scanning, no customer database, no discounts, no loyalty, and no fractional

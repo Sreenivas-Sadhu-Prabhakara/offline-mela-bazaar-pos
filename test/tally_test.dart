@@ -306,7 +306,7 @@ void main() {
       id: 'p-vase',
       name: 'Blue pottery vase',
       unitPrice: 45000,
-      taxRateBps: 1200,
+      taxRateBps: 500, // listed handicraft, 5% since 22 September 2025
       hsn: '6912',
       openingStock: 6,
     );
@@ -344,10 +344,10 @@ void main() {
       expect(register.receiptNumber(sale.entry!.seq), 'S1-0001');
       final taxed = sale.entry!.taxed;
       expect(taxed.gross, 90000);
-      expect(taxed.net, 80357, reason: 'taxable ₹803.57');
-      expect(taxed.tax, 9643, reason: 'GST ₹96.43');
-      expect(taxed.cgst, 4821, reason: 'CGST ₹48.21');
-      expect(taxed.sgst, 4822, reason: 'SGST ₹48.22');
+      expect(taxed.net, 85714, reason: 'taxable ₹857.14');
+      expect(taxed.tax, 4286, reason: 'GST ₹42.86');
+      expect(taxed.cgst, 2143, reason: 'CGST ₹21.43');
+      expect(taxed.sgst, 2143, reason: 'SGST ₹21.43');
       expect(taxed.cgst + taxed.sgst, taxed.tax);
 
       // ₹1,000 handed over for a ₹900 bill.

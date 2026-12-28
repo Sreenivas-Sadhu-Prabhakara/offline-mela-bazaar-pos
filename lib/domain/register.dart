@@ -100,7 +100,7 @@ class Register {
   final int defaultTaxRateBps;
 
   /// Whatever the stall is required or wants to print at the bottom — a
-  /// permit number, an "official receipt" line, a thank-you. Entered by the
+  /// permit number, an ATP or registration line, a thank-you. Entered by the
   /// stallholder, because the wording and the numbers differ by registration
   /// and change over time.
   final String receiptFooter;

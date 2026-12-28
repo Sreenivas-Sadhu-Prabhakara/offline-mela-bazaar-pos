@@ -20,8 +20,12 @@ enum TaxRegime {
   /// place of supply is another state.
   gstIndia('GST', 'Tax invoice'),
 
-  /// Philippines, value-added tax. One VAT figure on the receipt.
-  vatPhilippines('VAT', 'Official receipt'),
+  /// Philippines, value-added tax. One VAT figure on the document. Since
+  /// 27 April 2024 the sales document for goods and services is the invoice
+  /// (RA 11976, Ease of Paying Taxes Act; RR 7-2024 as amended by RR 11-2024);
+  /// an official receipt is only a supplementary proof of payment and does not
+  /// support the buyer's input VAT.
+  vatPhilippines('VAT', 'Invoice'),
 
   /// Not registered, or exempt. No tax is charged and no tax is shown.
   none('No tax', 'Sales receipt');
@@ -40,6 +44,26 @@ enum TaxRegime {
     }
     return TaxRegime.none;
   }
+}
+
+/// The day the GST rate rationalisation took effect (Notification 9/2025-
+/// Central Tax (Rate)): the 12% and 28% slabs ended for most goods, and listed
+/// handicrafts such as HSN 6912 moved to 5% (Notification 13/2025).
+const String gstSlabChangeDate = '22 September 2025';
+
+/// The rates that stopped being general GST slabs on [gstSlabChangeDate]. A
+/// few listed goods still carry them, so they are flagged, never refused.
+const Set<int> gstEndedSlabsBps = <int>{1200, 2800};
+
+/// A warning for a saved product or default rate that is one of the ended GST
+/// slabs, or null. The rate is the stall's own and is left as it is.
+String? staleGstRateNote(TaxRegime regime, int rateBps) {
+  if (regime != TaxRegime.gstIndia || !gstEndedSlabsBps.contains(rateBps)) {
+    return null;
+  }
+  return '${rateBps ~/ 100}% has not been a general GST slab since '
+      '$gstSlabChangeDate. Most goods are now 5% or 18%, listed handicrafts '
+      '5%. Check this rate and edit it if it is out of date.';
 }
 
 /// Whether the price on the label already has the tax in it.

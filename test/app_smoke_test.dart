@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mela_pos/data/register_repository.dart';
 import 'package:mela_pos/data/register_store.dart';
 import 'package:mela_pos/domain/sale.dart';
+import 'package:mela_pos/domain/tax.dart';
 import 'package:mela_pos/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -63,6 +64,29 @@ Future<void> _addProduct(
 }
 
 void main() {
+  testWidgets('a product saved at 12% GST is flagged, and keeps its rate', (
+    tester,
+  ) async {
+    final store = await _pumpApp(tester);
+    await store.updateSettings(
+      regime: TaxRegime.gstIndia,
+      defaultTaxRateBps: 1200,
+    );
+    await tester.pumpAndSettle();
+    await _openDay(tester);
+    await tester.tap(find.text('Add what you are selling'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Add'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Vase');
+    await tester.enterText(fields.at(1), '450');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(store.register.products.single.taxRateBps, 1200);
+    expect(find.textContaining('since 22 September 2025'), findsOneWidget);
+  });
+
   testWidgets('a stall opens, sells one thing and gets a receipt', (
     tester,
   ) async {

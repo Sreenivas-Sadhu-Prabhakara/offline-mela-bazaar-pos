@@ -61,6 +61,7 @@ class CatalogScreen extends StatelessWidget {
                         if (product.openingStock > 0)
                           'brought ${product.openingStock}',
                         if (product.archived) 'hidden',
+                        ?staleGstRateNote(register.regime, product.taxRateBps),
                       ].join(' · '),
                     ),
                     trailing: PopupMenuButton<String>(

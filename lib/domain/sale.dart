@@ -271,7 +271,7 @@ class SaleEntry {
   /// even if the journal is read on its own.
   final int refSeq;
 
-  /// Optional. A Philippine official receipt has a space for the buyer; an
+  /// Optional. A Philippine invoice has a space for the buyer; an
   /// Indian B2B invoice needs the buyer's name and GSTIN.
   final String customerName;
 
