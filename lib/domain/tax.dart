@@ -46,6 +46,13 @@ enum TaxRegime {
   }
 }
 
+/// Said wherever the app offers the Philippine "Invoice" heading: the slip
+/// carries the heading, but only an ATP or a registered CAS/POS makes it a
+/// valid invoice, and this app is neither.
+const String phNotRegisteredInvoice =
+    'This print-out is not a BIR-registered invoice: that needs an Authority '
+    'to Print or a registered POS, which this app is not.';
+
 /// The day the GST rate rationalisation took effect (Notification 9/2025-
 /// Central Tax (Rate)): the 12% and 28% slabs ended for most goods, and listed
 /// handicrafts such as HSN 6912 moved to 5% (Notification 13/2025).

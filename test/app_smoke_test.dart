@@ -87,6 +87,24 @@ void main() {
     expect(find.textContaining('since 22 September 2025'), findsOneWidget);
   });
 
+  testWidgets('a Philippine VAT stall is told the slip is not a registered '
+      'invoice, and a non-VAT one that it still owes invoices', (tester) async {
+    await _pumpApp(tester);
+    await tester.tap(find.text('Settings').last);
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Which rules you trade under'));
+    expect(find.textContaining('under RA 11976 the invoice'), findsOneWidget);
+    expect(find.textContaining('not a BIR-registered invoice'), findsOneWidget);
+    expect(
+      find.textContaining('VAT or not, must still issue registered invoices'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('VAT').last);
+    await tester.pumpAndSettle();
+    // The choice is made once; the Tax section keeps saying it afterwards.
+    expect(find.textContaining('not a BIR-registered invoice'), findsOneWidget);
+  });
+
   testWidgets('a stall opens, sells one thing and gets a receipt', (
     tester,
   ) async {

@@ -2,7 +2,7 @@
 
 A stall at a mela, haat, bazaar or OTOP fair takes a big share of the year's sales in four
 days, on a field with one bar of signal. This is a point of sale for exactly that: tap the
-goods, take **cash, UPI or GCash**, hand over a **GST/HSN or BIR-style receipt**, track
+goods, take **cash, UPI or GCash**, hand over a **GST/HSN or BIR-style receipt** (headed *Invoice* for a VAT sale), track
 **stock sold per stall**, and at the end of the day **count the cash box against the
 register**. Nothing waits on a connection, because nothing ever leaves the phone.
 
@@ -59,8 +59,10 @@ queue of three. Large tap targets, large numbers, no tutorial, works in aeroplan
 | **UPI / GCash reconciliation** | Every tender is recorded against its method with an optional reference, and the day close compares the register's figure for each method against what you counted in that app — separately, so an over on one and a short on another cannot cancel out unnoticed. |
 
 No section number, form number, rate, threshold or deadline is hard-coded anywhere in this
-app. Every rate is a field you fill in, labelled *check current rules*, because rates and
-slabs change and a tool that guesses them is worse than one that asks.
+app, except one warning: a GST rate saved at 12% or 28% is flagged because those slabs ended
+for most goods on 22 September 2025. Every rate is a field you fill in, labelled *check
+current rules*, because rates and slabs change and a tool that guesses them is worse than
+one that asks.
 
 ## The money arithmetic
 

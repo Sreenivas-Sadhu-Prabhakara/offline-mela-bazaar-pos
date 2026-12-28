@@ -164,7 +164,8 @@ class SettingsView extends StatelessWidget {
             'This app prints what you enter and nothing else. It does not '
             'generate permit, accreditation or series numbers, and it does not '
             'know your rates — those come from the rules that apply to your '
-            'registration, which change. Check current rules.',
+            'registration, which change. Check current rules.'
+            '${register.regime == TaxRegime.vatPhilippines ? ' $phNotRegisteredInvoice' : ''}',
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 14),
           ),
         ),
@@ -302,10 +303,12 @@ class SettingsView extends StatelessWidget {
                         'tax into CGST + SGST, or IGST for another state.',
                   TaxRegime.vatPhilippines =>
                     'Philippines. Receipts say "${regime.documentTitle}" and '
-                        'show one VAT figure.',
+                        'show one VAT figure: under RA 11976 the invoice is the '
+                        'sales document. $phNotRegisteredInvoice',
                   TaxRegime.none =>
                     'Not registered, or exempt. No tax is charged and none is '
-                        'shown.',
+                        'shown. In the Philippines a BIR-registered seller, VAT '
+                        'or not, must still issue registered invoices (RA 11976).',
                 }),
               ),
             ),

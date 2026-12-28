@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
 <title>Offline POS app for mela, bazaar and craft-fair stalls · Open MSME</title>
-<meta name="description" content="Free offline point-of-sale app for craft-fair, mela, bazaar and OTOP stallholders in India and the Philippines. Cash, UPI and GCash, GST/HSN or BIR receipts, stock sold per stall, and a day-close tally that reconciles. Works with no signal; everything stays on the phone.">
+<meta name="description" content="Free offline point-of-sale app for craft-fair, mela, bazaar and OTOP stallholders in India and the Philippines. Cash, UPI and GCash, GST/HSN or BIR-style invoices, stock sold per stall, and a day-close tally that reconciles. Works with no signal; everything stays on the phone.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Offline POS app for mela, bazaar and craft-fair stalls">
 <meta property="og:description" content="A till that works with no signal. Tap the goods, take cash, UPI or GCash, print a receipt, and count the cash box against the register at the end of the day.">
@@ -103,7 +103,7 @@
             </tr>
           </tbody>
         </table>
-        <p>Nothing else is claimed. No section number, form number, rate, threshold or deadline is hard-coded anywhere in this app: every rate is a field you fill in, labelled <em>check current rules</em>, because rates and slabs change and a tool that guesses them is worse than one that asks.</p>
+        <p>Nothing else is claimed. No section number, form number, rate, threshold or deadline is hard-coded anywhere in this app, except one warning that flags a GST rate saved at 12% or 28% (slabs that ended for most goods on 22 September 2025): every rate is a field you fill in, labelled <em>check current rules</em>, because rates and slabs change and a tool that guesses them is worse than one that asks.</p>
 
         <h2>Build &amp; run</h2>
         <p>Flutter 3.44 or newer. Connect a phone or tablet, or start an emulator, and run:</p>
@@ -138,7 +138,7 @@ flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
           <p>One bill can be split across two of them. Cash change is worked out from the note handed over, and the receipt still records the bill.</p>
         </div>
         <div class="feat">
-          <h3>GST or BIR receipts</h3>
+          <h3>GST invoices or BIR-style invoices</h3>
           <p>HSN/SAC per line, CGST + SGST or IGST, or one VAT figure. Tax-inclusive or tax-exclusive pricing. No tax at all for an unregistered stall.</p>
         </div>
         <div class="feat">
